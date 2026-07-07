@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mumbai TDM</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three.module.js",
+          "three/addons/": "/vendor/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <main id="menu">
+      <h1>Mumbai TDM</h1>
+      <input id="name" maxlength="16" autocomplete="nickname" placeholder="Name">
+      <button id="mode-tdm">Team Deathmatch</button>
+    </main>
+    <section id="lobby" hidden>
+      <h2>Team Deathmatch</h2>
+      <p id="lobby-status">Waiting for players...</p>
+      <button id="join">Join Lobby</button>
+      <button id="start-ai">Proceed vs AI</button>
+    </section>
+    <section id="hud" hidden>
+      <div id="score"><b id="red-score">0</b><span id="phase">LOBBY</span><span id="timer">8:00</span><b id="blue-score">0</b></div>
+      <div id="weapon"><b id="weapon-name">Market Rifle</b><span id="ammo">25/25</span></div>
+      <div id="health">100</div>
+      <div id="stamina"><i></i></div>
+      <div id="alive">0v0</div>
+      <div id="feed"></div>
+      <div id="crosshair"></div>
+    </section>
+    <script type="module" src="/client.js"></script>
+  </body>
+</html>

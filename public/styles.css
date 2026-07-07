@@ -1,0 +1,213 @@
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #18181b;
+  color: #f8fafc;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+#menu,
+#lobby {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  background: rgba(15, 23, 42, 0.68);
+}
+
+#menu h1,
+#lobby h2 {
+  margin: 0 0 8px;
+  font-size: clamp(40px, 7vw, 86px);
+  line-height: 0.92;
+}
+
+#lobby p {
+  margin: 0 0 8px;
+  max-width: min(420px, 86vw);
+  font-weight: 800;
+  text-shadow: 0 2px 8px #000;
+}
+
+#name,
+#mode-tdm,
+#join,
+#start-ai {
+  box-sizing: border-box;
+  width: min(320px, 86vw);
+  height: 46px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+}
+
+#name {
+  padding: 0 14px;
+}
+
+#mode-tdm,
+#join,
+#start-ai {
+  color: #111827;
+  background: #fde047;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+#start-ai {
+  background: #38bdf8;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#score {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform: translateX(-50%);
+  font-size: 24px;
+  font-weight: 900;
+  text-shadow: 0 2px 10px #000;
+}
+
+#red-score {
+  color: #fb7185;
+}
+
+#blue-score {
+  color: #38bdf8;
+}
+
+#phase,
+#timer {
+  min-width: 58px;
+  text-align: center;
+  color: #fef3c7;
+}
+
+#weapon,
+#health,
+#alive {
+  position: fixed;
+  left: 22px;
+  padding: 8px 12px;
+  background: rgba(17, 24, 39, 0.76);
+  font-weight: 900;
+}
+
+#weapon {
+  bottom: 96px;
+  display: grid;
+  gap: 2px;
+  min-width: 150px;
+  border-left: 5px solid #fde047;
+}
+
+#weapon span {
+  color: #fef3c7;
+  font-size: 18px;
+}
+
+#health {
+  bottom: 34px;
+  min-width: 74px;
+  border-left: 5px solid #22c55e;
+  font-size: 28px;
+}
+
+#stamina {
+  position: fixed;
+  left: 22px;
+  bottom: 18px;
+  width: 130px;
+  height: 8px;
+  background: rgba(17, 24, 39, 0.76);
+}
+
+#stamina i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #38bdf8;
+}
+
+#alive {
+  right: 18px;
+  left: auto;
+  top: 72px;
+  min-width: 80px;
+  border-right: 5px solid #38bdf8;
+  text-align: right;
+}
+
+#feed {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  gap: 6px;
+  width: min(360px, 48vw);
+  font-weight: 800;
+  text-align: right;
+  text-shadow: 0 2px 8px #000;
+}
+
+#crosshair,
+#crosshair::before {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  background: #f8fafc;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+#crosshair::before {
+  width: 2px;
+  height: 18px;
+}
+
+#crosshair.hit,
+#crosshair.hit::before {
+  background: #fde047;
+}
+
+@media (max-width: 520px) {
+  #score {
+    gap: 8px;
+    font-size: 20px;
+  }
+
+  #feed {
+    width: min(260px, 54vw);
+    font-size: 14px;
+  }
+}
